@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Leaderboard</title>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>🏆 WINNERS</h1>
+
+<div id="podium"></div>
+
+<ol id="board"></ol>
+
+<script>
+
+const socket = io();
+
+socket.on("updateLeaderboard",(data)=>{
+
+const board=document.getElementById("board");
+
+const podium=document.getElementById("podium");
+
+board.innerHTML="";
+podium.innerHTML="";
+
+data.slice(0,3).forEach((p,i)=>{
+
+let div=document.createElement("div");
+
+div.className="podium";
+
+div.innerText=(i+1)+" 🏆 "+p.name+" — "+p.score;
+
+podium.appendChild(div);
+
+});
+
+data.forEach(player=>{
+
+const li=document.createElement("li");
+
+li.innerText=player.name+" — "+player.score;
+
+board.appendChild(li);
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

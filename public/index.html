@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Math Rescue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>🧠 Math Rescue</h1>
+
+<p>Save the person by solving two math problems!</p>
+
+<input id="name" placeholder="Enter your name">
+
+<button onclick="startGame()">Start Game</button>
+
+<script>
+
+function startGame(){
+
+const name=document.getElementById("name").value;
+
+if(name===""){
+alert("Enter your name");
+return;
+}
+
+localStorage.setItem("playerName",name);
+
+window.location.href="game.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

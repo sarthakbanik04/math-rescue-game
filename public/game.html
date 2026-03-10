@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Math Rescue</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="/socket.io/socket.io.js"></script>
+
+</head>
+
+<body>
+
+<h1>🧠 Math Rescue</h1>
+
+<div class="game-area">
+
+<div id="cliff">
+
+<div id="rope"></div>
+
+<div id="stickman">🧍</div>
+
+</div>
+
+</div>
+
+<p>Lives: <span id="lives">❤️❤️</span></p>
+
+<p>Time Left: <span id="timer">60</span> seconds</p>
+
+<h2 id="question">Loading question...</h2>
+
+<input id="answer" placeholder="Enter your answer">
+
+<br><br>
+
+<button onclick="submitAnswer()">Submit</button>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
